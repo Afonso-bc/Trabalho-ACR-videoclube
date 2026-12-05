@@ -1,47 +1,34 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+@extends('layouts.videoclube_info')
 
-    <form method="POST" action="{{ route('login') }}">
+@section('content')
+<h1>Entrar</h1>
+<div id="loginBox">
+    <form id="loginForm" method="POST" action="{{ route('login') }}">
         @csrf
-
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="remember">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
-            </label>
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
+        <h1>Endereço de email</h1>
+        <input id="email" name="email" type="email" placeholder="Enderço de Email">
+        <h1>Palavra Passe</h1>
+        <input id="passe" name="passe" type="passe" placeholder="Palavra-passe">
     </form>
-</x-guest-layout>
+    <div class="loginButtons"
+    <a href="{{ route('filmes.index') }}">
+        <div class="button">
+            Voltar
+        </div>
+    </a>
+    <a href="{{ route('registrar') }}">
+        <div class="button">
+            Registrar
+        </div>
+    </a>
+    <div class="button" onclick="submitForm('loginForm')">
+            Entrar
+        </div>
+</div>
+@if(count($errors) >0 )
+@foreach ($errors->all() as $error)
+<p>{{$error}}</p>
+@endforeach
+@endif
+</div>
+@endsection

@@ -6,7 +6,7 @@
     <form id="registerform" method="POST" action="{{ route('register') }}">
         @csrf
         <h1>Nome</h1>
-        <input id="name" name="name" type="text" placeholder="Nome">
+        <input id="nome" name="nome" type="text" placeholder="Nome">
         <h1>Email</h1>
         <input id="email" name="email" type="email" placeholder="Email">
         <h1>Palavra-passe</h1>
@@ -15,7 +15,7 @@
         <input id="passe_confirma" name="passe_confirma" type="password" placeholder="Confirmar passe">
     </form>
     <div class="registerButtons">
-        <a href="{{ route('products.index') }}">
+        <a href="{{ route('filmes.index') }}">
             <div class="button">
                 Atrás
             </div>

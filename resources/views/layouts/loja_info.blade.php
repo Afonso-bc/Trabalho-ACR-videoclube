@@ -12,9 +12,28 @@
 
     <header>
         <h1>Videoclube</h1>
+        @guest
+            @if(Route::currentRouteName() != 'login' && Route::currentRouteName () != 'register')
+            <a href="{{ route('login') }}">
+                <div id="accessButton">
+                    Log-in
+                </div>
+            </a>
+            @endif
+        @endguest
+        @auth
+            <div id="accessButton" onclick="submitForm"('logout')">
+        <form id="logout" action="{{ route('logout')}}" method="post">@csrf</form>
+        Ir embora
+            </div>
+            <div id="userGreet">
+                <p>Bem vindo {{ auth()->user()->nome }}</p>
+            </div>
+                @endauth
     </header>
 
     <div id="content">
+        <h1><a href="{{ router('filmes.index') }}">Loja de Informática</a></h1>
         @yield('content')
     </div>
 

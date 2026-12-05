@@ -32,15 +32,15 @@ class User extends Authenticatable
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function products(): HasMany
+    public function filmes(): HasMany
     {
-        return $this->hasMany(Product::class, 'owner_id', 'id');
+        return $this->hasMany(Product::class, 'ven_id', 'id');
     }
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function sales(): HasMany
+    public function vendas(): HasMany
     {
-        return $this->hasMany(Sale::class, 'client_id', 'id');
+        return $this->hasMany(Sale::class, 'uti_id', 'id');
     }
 }

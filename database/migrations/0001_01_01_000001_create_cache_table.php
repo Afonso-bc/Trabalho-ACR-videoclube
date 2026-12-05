@@ -6,9 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+
     public function up(): void
     {
         Schema::create('cache', function (Blueprint $table) {
@@ -19,14 +17,11 @@ return new class extends Migration
 
         Schema::create('cache_locks', function (Blueprint $table) {
             $table->string('key')->primary();
-            $table->string('owner');
+            $table->string('dono');
             $table->bigInteger('expiration')->index();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('cache');

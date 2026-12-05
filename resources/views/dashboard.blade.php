@@ -1,17 +1,15 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
+@extends('layouts.videoclube.info')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900 dark:text-gray-100">
-                    {{ __("You're logged in!") }}
-                </div>
-            </div>
-        </div>
-    </div>
-</x-app-layout>
+@section('content')
+<h1>Painel de Controlo</h1>
+<div id="dashboardBox">
+    <a href="{{ route('filme.index') }}"><p>Ver produtos</p></a>
+    @if(Auth::user()->isAdmin)
+    <a href="{{ route('filme.create') }}"><p>Adicionar filmes</p></a>
+    <a href="{{ route('formato.index') }}"><p>Ver formatos</p></a>
+    <a href="{{ route('formato.create') }}"><p>Criar categoriaas</p></a>
+@else
+      <a href="{{ route('vendas.index') }}"><p>Carrinho</p></a>
+      @endif
+</div>
+@endsection

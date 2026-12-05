@@ -13,16 +13,16 @@ class UserSeeder extends Seeder
     public function run(): void
     {
        DB::table('users')->insert([
-        'name' => "admin",
-        'email' => "admin@videoclube.pt",
-        'password' => Hash::make('admin'),
+        'nome' => "vendedor",
+        'email' => "vendedor@videoclube.pt",
+        'password' => Hash::make('vdb'),
         'isAdmin' => true,
         ]);
 
         DB::table('users')->insert([
-        'name' => "client",
-        'email' => "client@videoclube.pt",
-        'password' => Hash::make('client'),
+        'nome' => "cliente",
+        'email' => "cliente@videoclube.pt",
+        'password' => Hash::make('cliente'),
         ]);
     }
 }
